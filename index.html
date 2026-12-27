@@ -1123,6 +1123,257 @@
       0% { transform: translate3d(0, -40px, 0); }
       100% { transform: translate3d(-18px, 108vh, 0); }
     }
+
+    /* Perfil en menú */
+    .profile-card {
+      background: rgba(15, 16, 22, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .profile-avatar-btn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-border);
+      background: #1e1e28;
+      padding: 0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .profile-avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-name-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 6px 9px;
+      outline: none;
+    }
+
+    .profile-name-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .profile-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .profile-link-btn {
+      background: transparent;
+      border: none;
+      color: #93c5fd;
+      font-size: 0.72rem;
+      padding: 2px 4px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Botones de partida arriba (Reiniciar / Rendirse) */
+    .match-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .resign-btn {
+      background: #4b2323;
+      border-color: #991b1b;
+      color: #fecaca;
+    }
+
+    .resign-btn:active:not(:disabled) {
+      background: #6b2b2b;
+    }
+
+    /* Barras de perfil en partida */
+    .player-bar {
+      background: #262630;
+      border: 1px solid #383848;
+      border-radius: 9px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .player-bar-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1b1b24;
+      border: 1.5px solid #4c4f66;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .player-bar-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .player-bar-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-bar-elo {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .player-bar-opp-input {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      width: 100%;
+      max-width: 210px;
+      outline: none;
+    }
+
+    .player-bar-opp-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    /* Selector de bots por categoría */
+    .bot-tier-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .bot-tier-btn {
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .bot-tier-btn.active {
+      background: var(--accent-btn);
+      border-color: var(--accent-border);
+      color: #ffffff;
+    }
+
+    .bot-tier-btn.full-span {
+      grid-column: span 2;
+    }
+
+    .bot-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .bot-option-btn {
+      padding: 8px 6px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .bot-option-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .bot-custom-box {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .bot-custom-box.open {
+      display: flex;
+    }
+
+    .replay-actions-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
   </style>
 </head>
 <body data-theme="classic">
@@ -1132,6 +1383,23 @@
   <div class="app">
     <section class="menu-screen" id="menuScreen">
       <h1>ajedrez de apk</h1>
+
+      <div class="profile-card" id="menuProfileCard">
+        <button type="button" class="profile-avatar-btn" id="profileAvatarBtn" title="Cambiar imagen de perfil">
+          <span id="profileAvatarFallback" style="font-size:1.5rem;">♙</span>
+          <img id="profileAvatarImg" alt="Avatar" style="display:none;">
+        </button>
+        <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+        <div class="profile-info">
+          <div class="profile-name-row">
+            <input type="text" class="profile-name-input" id="profileNameInput" maxlength="24" placeholder="Tu nombre">
+          </div>
+          <div class="profile-sub-row">
+            <span>Toca el ícono para elegir foto</span>
+            <button type="button" class="profile-link-btn" id="removeAvatarBtn" style="display:none;">Quitar foto</button>
+          </div>
+        </div>
+      </div>
 
       <div class="stats-strip">
         <div class="stat-box">
@@ -1176,11 +1444,26 @@
       <button type="button" class="menu-btn primary" id="toggleBotConfigBtn">Jugar contra bots</button>
 
       <div class="bot-config" id="botConfig">
-        <label>
-          <span>Nivel del bot</span>
-          <span id="eloValue">1500 Elo</span>
-        </label>
-        <input type="range" id="eloSlider" min="600" max="2800" step="50" value="1500">
+        <span class="time-title">Elige categoría de bot</span>
+        <div class="bot-tier-tabs" id="botTierTabs">
+          <button type="button" class="bot-tier-btn" data-tier="novato">Novato (100-200)</button>
+          <button type="button" class="bot-tier-btn" data-tier="principiante">Principiante (250-850)</button>
+          <button type="button" class="bot-tier-btn" data-tier="intermedio">Intermedio (1000-1400)</button>
+          <button type="button" class="bot-tier-btn active" data-tier="avanzado">Avanzado (1500-2100)</button>
+          <button type="button" class="bot-tier-btn" data-tier="maestro">Maestro (2200-2450)</button>
+          <button type="button" class="bot-tier-btn" data-tier="mejores">Mejores (2800)</button>
+          <button type="button" class="bot-tier-btn full-span" data-tier="computadora">Computadora (250-3200 Elo)</button>
+        </div>
+
+        <div class="bot-list-grid" id="botListGrid"></div>
+
+        <div class="bot-custom-box" id="botCustomBox">
+          <label>
+            <span>Computadora (Elo)</span>
+            <span id="eloValue">1500 Elo</span>
+          </label>
+          <input type="range" id="eloSlider" min="250" max="3200" step="50" value="1500">
+        </div>
 
         <div class="color-row">
           <button type="button" class="color-btn active" data-color="w" id="playWhiteBtn">Jugar Blancas</button>
@@ -1240,6 +1523,11 @@
         </div>
       </header>
 
+      <div class="match-actions-row">
+        <button type="button" id="resetBtn">Reiniciar</button>
+        <button type="button" class="resign-btn" id="resignBtn">Rendirse</button>
+      </div>
+
       <div class="clocks-row hidden" id="clocksRow">
         <div class="clock-card" id="whiteClockCard">
           <span>Blancas</span>
@@ -1251,21 +1539,21 @@
         </div>
       </div>
 
-      <div class="captures-row">
-        <div class="capture-panel">
-          <div class="capture-title">
-            <span id="capLeftLabel">Capturas Blancas</span>
-            <span class="adv-badge" id="capLeftAdv"></span>
-          </div>
-          <div class="capture-pieces" id="capLeftPieces"></div>
+      <div class="player-bar" id="oppProfileBar">
+        <div class="player-bar-left">
+          <div class="player-bar-avatar" id="oppAvatar">🤖</div>
+          <span class="player-bar-name" id="oppNameText">Bot</span>
+          <input type="text" class="player-bar-opp-input" id="oppNameInput" maxlength="24" placeholder="Nombre del oponente" style="display:none;">
         </div>
-        <div class="capture-panel">
-          <div class="capture-title">
-            <span id="capRightLabel">Capturas Negras</span>
-            <span class="adv-badge" id="capRightAdv"></span>
-          </div>
-          <div class="capture-pieces" id="capRightPieces"></div>
+        <span class="player-bar-elo" id="oppEloBadge" style="display:none;">1500 Elo</span>
+      </div>
+
+      <div class="capture-panel" id="capTopPanel">
+        <div class="capture-title">
+          <span id="capTopLabel">Capturas Oponente</span>
+          <span class="adv-badge" id="capTopAdv"></span>
         </div>
+        <div class="capture-pieces" id="capTopPieces"></div>
       </div>
 
       <div class="board-container">
@@ -1280,6 +1568,24 @@
           </defs>
         </svg>
         <div class="board-theme-overlay" id="boardThemeOverlay"></div>
+      </div>
+
+      <div class="capture-panel" id="capBottomPanel">
+        <div class="capture-title">
+          <span id="capBottomLabel">Capturas Jugador</span>
+          <span class="adv-badge" id="capBottomAdv"></span>
+        </div>
+        <div class="capture-pieces" id="capBottomPieces"></div>
+      </div>
+
+      <div class="player-bar" id="playerProfileBar">
+        <div class="player-bar-left">
+          <div class="player-bar-avatar" id="playerBarAvatar">
+            <span id="playerBarAvatarFallback">♙</span>
+            <img id="playerBarAvatarImg" alt="Avatar" style="display:none;">
+          </div>
+          <span class="player-bar-name" id="playerBarName">Jugador</span>
+        </div>
       </div>
 
       <section class="sandbox-panel" id="sandboxPanel">
@@ -1319,10 +1625,8 @@
         <button type="button" id="clearArrowsBtn">Limpiar</button>
       </div>
 
-      <div class="toolbar" id="toolbar">
-        <button type="button" id="resetBtn">Reiniciar</button>
-        <button type="button" id="flipBtn">Girar</button>
-        <button type="button" id="copyPgnBtn">Copiar PGN</button>
+      <div class="toolbar" id="toolbar" style="grid-template-columns:1fr;">
+        <button type="button" id="flipBtn">Girar tablero</button>
       </div>
 
       <div class="end-banner" id="endBanner">
@@ -1336,7 +1640,10 @@
       <section class="replay-panel" id="replayPanel">
         <div class="replay-header">
           <span id="replayLabel">Jugada 0 / 0</span>
-          <span class="replay-badge" id="replayBadge">REPETICIÓN</span>
+          <div class="replay-actions-row">
+            <button type="button" class="mini-btn" id="copyPgnBtn">Copiar PGN</button>
+            <span class="replay-badge" id="replayBadge">REPETICIÓN</span>
+          </div>
         </div>
 
         <div class="accuracy-card" id="accuracyCard">
@@ -1549,12 +1856,32 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     const whiteClockText = document.getElementById("whiteClockText");
     const blackClockText = document.getElementById("blackClockText");
 
-    const capLeftLabel = document.getElementById("capLeftLabel");
-    const capRightLabel = document.getElementById("capRightLabel");
-    const capLeftAdv = document.getElementById("capLeftAdv");
-    const capRightAdv = document.getElementById("capRightAdv");
-    const capLeftPieces = document.getElementById("capLeftPieces");
-    const capRightPieces = document.getElementById("capRightPieces");
+    const profileAvatarBtn = document.getElementById("profileAvatarBtn");
+    const profileAvatarFallback = document.getElementById("profileAvatarFallback");
+    const profileAvatarImg = document.getElementById("profileAvatarImg");
+    const avatarFileInput = document.getElementById("avatarFileInput");
+    const profileNameInput = document.getElementById("profileNameInput");
+    const removeAvatarBtn = document.getElementById("removeAvatarBtn");
+
+    const botTierTabs = document.getElementById("botTierTabs");
+    const botListGrid = document.getElementById("botListGrid");
+    const botCustomBox = document.getElementById("botCustomBox");
+
+    const resignBtn = document.getElementById("resignBtn");
+    const oppAvatar = document.getElementById("oppAvatar");
+    const oppNameText = document.getElementById("oppNameText");
+    const oppNameInput = document.getElementById("oppNameInput");
+    const oppEloBadge = document.getElementById("oppEloBadge");
+    const playerBarAvatarFallback = document.getElementById("playerBarAvatarFallback");
+    const playerBarAvatarImg = document.getElementById("playerBarAvatarImg");
+    const playerBarName = document.getElementById("playerBarName");
+
+    const capTopLabel = document.getElementById("capTopLabel");
+    const capBottomLabel = document.getElementById("capBottomLabel");
+    const capTopAdv = document.getElementById("capTopAdv");
+    const capBottomAdv = document.getElementById("capBottomAdv");
+    const capTopPieces = document.getElementById("capTopPieces");
+    const capBottomPieces = document.getElementById("capBottomPieces");
 
     const boardSvg = document.getElementById("board");
     const statusEl = document.getElementById("status");
@@ -1632,16 +1959,50 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     ];
 
     const OPENINGS = [
+      { seq: "e4 e5 Nf3 Nc6 Bb5 a6", name: "Apertura Española (Variante Morphy)" },
       { seq: "e4 e5 Nf3 Nc6 Bb5", name: "Apertura Española (Ruy López)" },
+      { seq: "e4 e5 Nf3 Nc6 Bc4 Bc5", name: "Apertura Italiana (Giuoco Piano)" },
+      { seq: "e4 e5 Nf3 Nc6 Bc4 Nf6", name: "Defensa de los Dos Caballos" },
       { seq: "e4 e5 Nf3 Nc6 Bc4", name: "Apertura Italiana" },
+      { seq: "e4 e5 Nf3 Nc6 d4", name: "Apertura Escocesa" },
+      { seq: "e4 e5 Nf3 Nc6 Nc3", name: "Apertura de los Cuatro Caballos" },
+      { seq: "e4 e5 Nf3 Nf6", name: "Defensa Petrov (Rusa)" },
+      { seq: "e4 e5 Nf3 d6", name: "Defensa Philidor" },
+      { seq: "e4 e5 f4", name: "Gambito de Rey" },
+      { seq: "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6", name: "Siciliana Najdorf" },
+      { seq: "e4 c5 Nf3 Nc6", name: "Defensa Siciliana (Clásica)" },
       { seq: "e4 c5", name: "Defensa Siciliana" },
+      { seq: "e4 e6 d4 d5", name: "Defensa Francesa" },
       { seq: "e4 e6", name: "Defensa Francesa" },
+      { seq: "e4 c6 d4 d5", name: "Defensa Caro-Kann" },
       { seq: "e4 c6", name: "Defensa Caro-Kann" },
+      { seq: "e4 d5", name: "Defensa Escandinava" },
+      { seq: "e4 Nf6", name: "Defensa Alekhine" },
+      { seq: "e4 d6", name: "Defensa Pirc" },
+      { seq: "d4 d5 c4 e6", name: "Gambito de Dama Declinado" },
+      { seq: "d4 d5 c4 c6", name: "Defensa Eslava" },
+      { seq: "d4 d5 c4 dxc4", name: "Gambito de Dama Aceptado" },
       { seq: "d4 d5 c4", name: "Gambito de Dama" },
-      { seq: "d4 Nf6 c4 g6", name: "Defensa India de Rey" },
+      { seq: "d4 d5 Bf4", name: "Sistema Londres" },
+      { seq: "d4 Nf6 c4 g6 Nc3 Bg7", name: "Defensa India de Rey" },
+      { seq: "d4 Nf6 c4 e6 Nc3 Bb4", name: "Defensa Nimzo-India" },
+      { seq: "d4 Nf6 c4 c5", name: "Defensa Benoni" },
+      { seq: "d4 f5", name: "Defensa Holandesa" },
+      { seq: "c4", name: "Apertura Inglesa" },
+      { seq: "Nf3", name: "Apertura Réti" },
       { seq: "e4 e5", name: "Juego Abierto" },
       { seq: "d4 d5", name: "Juego Cerrado" }
     ];
+
+    const BOT_TIERS = {
+      novato:       { label: "Novato",       bots: [{ name: "Novato 100", elo: 100 }, { name: "Novato 150", elo: 150 }, { name: "Novato 200", elo: 200 }] },
+      principiante: { label: "Principiante", bots: [{ name: "Principiante 250", elo: 250 }, { name: "Principiante 400", elo: 400 }, { name: "Principiante 550", elo: 550 }, { name: "Principiante 700", elo: 700 }, { name: "Principiante 850", elo: 850 }] },
+      intermedio:   { label: "Intermedio",   bots: [{ name: "Intermedio 1000", elo: 1000 }, { name: "Intermedio 1150", elo: 1150 }, { name: "Intermedio 1300", elo: 1300 }, { name: "Intermedio 1400", elo: 1400 }] },
+      avanzado:     { label: "Avanzado",     bots: [{ name: "Avanzado 1500", elo: 1500 }, { name: "Avanzado 1700", elo: 1700 }, { name: "Avanzado 1900", elo: 1900 }, { name: "Avanzado 2100", elo: 2100 }] },
+      maestro:      { label: "Maestro",      bots: [{ name: "Maestro 2200", elo: 2200 }, { name: "Maestro 2300", elo: 2300 }, { name: "Maestro 2450", elo: 2450 }] },
+      mejores:      { label: "Mejores",      bots: [{ name: "Gran Maestro", elo: 2800 }] },
+      computadora:  { label: "Computadora",  bots: [] }
+    };
 
     let appState = {
       colors: { ...DEFAULT_COLORS },
@@ -1650,7 +2011,10 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       losses: 0,
       streak: 0,
       streakElos: [],
-      secret67Shown: false
+      secret67Shown: false,
+      playerName: "Jugador",
+      playerAvatar: "",
+      opponentName: "Oponente"
     };
 
     function loadAppState() {
@@ -1665,7 +2029,10 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
           losses: Number(parsed.losses) || 0,
           streak: Number(parsed.streak) || 0,
           streakElos: Array.isArray(parsed.streakElos) ? parsed.streakElos : [],
-          secret67Shown: Boolean(parsed.secret67Shown)
+          secret67Shown: Boolean(parsed.secret67Shown),
+          playerName: typeof parsed.playerName === "string" && parsed.playerName.trim() ? parsed.playerName.trim() : "Jugador",
+          playerAvatar: typeof parsed.playerAvatar === "string" ? parsed.playerAvatar : "",
+          opponentName: typeof parsed.opponentName === "string" && parsed.opponentName.trim() ? parsed.opponentName.trim() : "Oponente"
         };
       } catch {}
     }
@@ -1873,6 +2240,8 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     let clockTimer = null;
     let clockStarted = false;
     let timeOutWinner = null;
+    let resignedWinner = null;
+    let selectedBotTier = "avanzado";
 
     let flipped = false;
     let selectedSquare = null;
@@ -2131,23 +2500,68 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       return svg;
     }
 
+    function renderProfileUI() {
+      const name = (appState.playerName || "Jugador").trim() || "Jugador";
+      profileNameInput.value = name;
+      playerBarName.textContent = name;
+      if (appState.playerAvatar) {
+        profileAvatarImg.src = appState.playerAvatar;
+        profileAvatarImg.style.display = "block";
+        profileAvatarFallback.style.display = "none";
+        removeAvatarBtn.style.display = "inline";
+        playerBarAvatarImg.src = appState.playerAvatar;
+        playerBarAvatarImg.style.display = "block";
+        playerBarAvatarFallback.style.display = "none";
+      } else {
+        profileAvatarImg.style.display = "none";
+        profileAvatarFallback.style.display = "inline";
+        removeAvatarBtn.style.display = "none";
+        playerBarAvatarImg.style.display = "none";
+        playerBarAvatarFallback.style.display = "inline";
+      }
+
+      if (gameMode === "bot") {
+        oppAvatar.textContent = "🤖";
+        oppNameText.style.display = "inline";
+        oppNameText.textContent = "bot";
+        oppNameInput.style.display = "none";
+        oppEloBadge.style.display = "inline-block";
+        oppEloBadge.textContent = `${botElo} Elo`;
+      } else {
+        oppAvatar.textContent = "👤";
+        oppNameText.style.display = "none";
+        oppNameInput.style.display = "inline-block";
+        oppNameInput.value = appState.opponentName || "Oponente";
+        oppEloBadge.style.display = "none";
+      }
+    }
+
     function updateCapturesPanels() {
       const { capturedByWhite, capturedByBlack, whitePts, blackPts } = computeCapturesUpTo(viewIndex);
       const diff = whitePts - blackPts;
-      const leftColor = gameMode === "bot" ? playerColor : "w";
-      const rightColor = leftColor === "w" ? "b" : "w";
-      capLeftLabel.textContent = gameMode === "bot" ? "Capturas Jugador" : "Capturas Blancas";
-      capRightLabel.textContent = gameMode === "bot" ? "Capturas Bot" : "Capturas Negras";
-      const leftCaps = leftColor === "w" ? capturedByWhite : capturedByBlack;
-      const rightCaps = rightColor === "w" ? capturedByWhite : capturedByBlack;
-      const leftAdv = leftColor === "w" ? diff : -diff;
-      const rightAdv = -leftAdv;
-      capLeftAdv.textContent = leftAdv > 0 ? `+${leftAdv}` : "";
-      capRightAdv.textContent = rightAdv > 0 ? `+${rightAdv}` : "";
-      capLeftPieces.innerHTML = leftCaps.length ? "" : '<span class="capture-empty">Ninguna</span>';
-      capRightPieces.innerHTML = rightCaps.length ? "" : '<span class="capture-empty">Ninguna</span>';
-      leftCaps.forEach((t) => capLeftPieces.appendChild(renderMiniPiece(t, leftColor === "w" ? "b" : "w")));
-      rightCaps.forEach((t) => capRightPieces.appendChild(renderMiniPiece(t, rightColor === "w" ? "b" : "w")));
+      // Arriba = Oponente, Abajo = Jugador (en todos los modos)
+      const bottomColor = gameMode === "bot" ? playerColor : (flipped ? "b" : "w");
+      const topColor = bottomColor === "w" ? "b" : "w";
+
+      const pName = (appState.playerName || "Jugador").trim() || "Jugador";
+      const oName = gameMode === "bot" ? `Bot (${botElo})` : ((appState.opponentName || "Oponente").trim() || "Oponente");
+
+      capTopLabel.textContent = `Capturas de ${oName}`;
+      capBottomLabel.textContent = `Capturas de ${pName}`;
+
+      const topCaps = topColor === "w" ? capturedByWhite : capturedByBlack;
+      const bottomCaps = bottomColor === "w" ? capturedByWhite : capturedByBlack;
+      const topAdv = topColor === "w" ? diff : -diff;
+      const bottomAdv = -topAdv;
+
+      capTopAdv.textContent = topAdv > 0 ? `+${topAdv}` : "";
+      capBottomAdv.textContent = bottomAdv > 0 ? `+${bottomAdv}` : "";
+
+      capTopPieces.innerHTML = topCaps.length ? "" : '<span class="capture-empty">Ninguna</span>';
+      capBottomPieces.innerHTML = bottomCaps.length ? "" : '<span class="capture-empty">Ninguna</span>';
+
+      topCaps.forEach((t) => capTopPieces.appendChild(renderMiniPiece(t, topColor === "w" ? "b" : "w")));
+      bottomCaps.forEach((t) => capBottomPieces.appendChild(renderMiniPiece(t, bottomColor === "w" ? "b" : "w")));
     }
 
     function evaluateBoardCp(chessInstance) {
@@ -2205,20 +2619,43 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       const pieceName = PIECE_NAMES[m.piece] || "pieza";
       const capName = m.captured ? PIECE_NAMES[m.captured] : null;
       const phase = moveNum <= 10 ? "apertura" : moveNum <= 28 ? "medio juego" : "final";
-      const bestText = bestMove && bestMove.san !== m.san ? `Mejor opción recomendada: ${bestMove.san} (${bestMove.from} → ${bestMove.to}).` : "La jugada coincide con la recomendación principal de la posición.";
+      const deltaStr = `${deltaForMover > 0 ? "+" : ""}${(deltaForMover / 100).toFixed(1)}`;
+      const altName = bestMove ? `${bestMove.san} (${bestMove.from} → ${bestMove.to})` : null;
+      const bestText = bestMove && bestMove.san !== m.san
+        ? `Sugerencia: ${altName} mantenía una mejor coordinación y control del tablero.`
+        : "Sugerencia: continúa desarrollando tus piezas y protegiendo al rey; esta jugada ya es la principal recomendada.";
+
       let explanation = "";
       switch (m.category) {
         case "book": {
           const op = OPENINGS.find((o) => o.seq === seqSoFar || o.seq.startsWith(seqSoFar + " "));
-          explanation = op ? `Teoría de ${op.name}: respeta el desarrollo armónico y la seguridad del rey.` : "Teoría de apertura: activa piezas menores antes de lanzar ataques prematuros.";
+          explanation = op
+            ? `Jugada de libro (${op.name}): en la ${phase} es clave disputar el centro, liberar líneas para las piezas menores y preparar el enroque. ¿Por qué es buena? Porque sigue planes teóricos probados que evitan debilidades tempranas.`
+            : `Jugada de libro en la ${phase}: desarrolla con naturalidad y respeta los principios clásicos de control central y seguridad del rey. ¿Por qué es buena? Porque prepara un medio juego equilibrado sin perder tiempos.`;
           break;
         }
-        case "brilliant": explanation = `Golpe táctico en el ${phase}: ${capName ? `elimina un ${capName}` : "abre líneas clave"} con iniciativa.`; break;
-        case "best": explanation = m.san.includes("#") ? "Remate exacto con jaque mate." : `Eficacia máxima en el ${phase}: ${capName ? `gana un ${capName}` : "mejora movilidad o estructura"}.`; break;
-        case "good": explanation = capName ? `Captura coherente de ${capName}.` : `Jugada sólida en el ${phase}.`; break;
-        case "inaccuracy": explanation = `Imprecisión (Δ ${(deltaForMover / 100).toFixed(1)}): cede tiempos o casillas.`; break;
-        case "mistake": explanation = replyLossCp >= 280 ? `Error táctico: deja el ${pieceName} en ${m.to} expuesto.` : "Error posicional."; break;
-        case "blunder": explanation = `Error grave (Δ ${(deltaForMover / 100).toFixed(1)}): ventaja decisiva para el rival.`; break;
+        case "brilliant":
+          explanation = `¡Jugada brillante! En el ${phase}, este golpe con ${pieceName} (${m.san}) ${capName ? `elimina un ${capName}` : "abre líneas decisivas"} e impone una iniciativa muy difícil de defender. ¿Por qué funciona? Porque combina ganancia de actividad o material con una amenaza concreta que obliga al rival a responder a la defensiva.`;
+          break;
+        case "best":
+          explanation = m.san.includes("#")
+            ? "Mejor jugada posible: remate exacto con jaque mate. ¿Por qué? Porque cierra todas las casillas de escape del rey enemigo y termina la partida de forma inmediata."
+            : `Mejor jugada en el ${phase} (Δ ${deltaStr}): ${m.san} maximiza el potencial de tu ${pieceName}${capName ? ` capturando el ${capName} rival` : ""}. ¿Por qué es superior? Porque mejora la actividad, protege tus debilidades y restringe los planes del oponente.`;
+          break;
+        case "good":
+          explanation = `Buena jugada en el ${phase} (Δ ${deltaStr}): ${capName ? `captura al ${capName} de forma segura` : `reubica tu ${pieceName} sin exponer tu posición`}. ¿Por qué es correcta? Porque mantiene la armonía de tus piezas y no entrega ventajas tácticas al rival.`;
+          break;
+        case "inaccuracy":
+          explanation = `Imprecisión (Δ ${deltaStr}): ${m.san} no pierde de inmediato, pero cede iniciativa o casillas importantes en el ${phase}. ¿Por qué? Porque permite que el oponente mejore sus piezas con mayor comodidad o te retrasa en el desarrollo.${altName ? ` Considera ${altName} la próxima vez.` : ""}`;
+          break;
+        case "mistake":
+          explanation = replyLossCp >= 280
+            ? `Error táctico (Δ ${deltaStr}): mover el ${pieceName} a ${m.to} permite una respuesta fuerte del rival. ¿Por qué? Porque deja una pieza expuesta o debilita la defensa del rey/centro.${altName ? ` Era mucho más sólido jugar ${altName}.` : ""}`
+            : `Error posicional en el ${phase} (Δ ${deltaStr}): ${m.san} empeora tu estructura o coordinación. ¿Por qué? Porque cede el control de casillas clave al oponente.${altName ? ` La alternativa ${altName} mantenía el equilibrio.` : ""}`;
+          break;
+        case "blunder":
+          explanation = `Error grave (Δ ${deltaStr}): ${m.san} entrega una ventaja decisiva al rival. ¿Por qué? Porque omite una amenaza directa (como captura de pieza valiosa, doblete o mate).${altName ? ` Para evitarlo, la defensa recomendada era ${altName}.` : " Revisa siempre los jaques y capturas del rival antes de mover."}`;
+          break;
       }
       return { explanation, bestText };
     }
@@ -2388,7 +2825,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       viewGame.load(historyFEN[viewIndex]);
       const boardState = viewGame.board(), inCheck = viewGame.in_check(), turn = viewGame.turn();
       const lastMove = viewIndex > 0 ? historyMoves[viewIndex - 1] : null;
-      const canInteract = gameMode !== "sandbox" && isAtLiveEnd() && !isPlaying && !liveGame.game_over() && !timeOutWinner && !botThinking && !arrowMode;
+      const canInteract = gameMode !== "sandbox" && isAtLiveEnd() && !isPlaying && !liveGame.game_over() && !timeOutWinner && !resignedWinner && !botThinking && !arrowMode;
       const size = 100, darkSq = appState.colors.board;
 
       for (let row = 0; row < 8; row++) {
@@ -2452,6 +2889,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     function updateStatus() {
       if (botThinking) return;
       if (gameMode === "sandbox") { statusEl.textContent = sandboxTool === "erase" ? "Sandbox: Borrar" : `Sandbox: ${sandboxPieceColor === "w" ? "W" : "B"} ${sandboxPieceType.toUpperCase()}`; return; }
+      if (resignedWinner) { statusEl.textContent = `Rendición • Ganan ${resignedWinner === "w" ? "Blancas" : "Negras"}`; return; }
       if (timeOutWinner) { statusEl.textContent = `Tiempo • Ganan ${timeOutWinner === "w" ? "Blancas" : "Negras"}`; return; }
       if (arrowMode) { statusEl.textContent = arrowDragStart ? `Flecha desde ${arrowDragStart}...` : "Modo flechas"; return; }
       const turnText = viewGame.turn() === "w" ? "Blancas" : "Negras";
@@ -2464,10 +2902,12 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     function updateEndBanner() {
       const hasMate = liveGame.in_checkmate();
       const hasTimeWinner = Boolean(timeOutWinner);
-      const isDraw = gameMode !== "sandbox" && !hasMate && !hasTimeWinner && (liveGame.in_stalemate() || liveGame.in_threefold_repetition() || liveGame.in_draw());
-      endBanner.classList.toggle("visible", hasMate || hasTimeWinner || isDraw);
-      if (!hasMate && !hasTimeWinner && !isDraw) return;
-      if (hasTimeWinner) { endTitle.textContent = `Ganan las ${timeOutWinner === "w" ? "Blancas" : "Negras"}`; endSubtitle.textContent = "Victoria por tiempo"; }
+      const hasResign = Boolean(resignedWinner);
+      const isDraw = gameMode !== "sandbox" && !hasMate && !hasTimeWinner && !hasResign && (liveGame.in_stalemate() || liveGame.in_threefold_repetition() || liveGame.in_draw());
+      endBanner.classList.toggle("visible", hasMate || hasTimeWinner || hasResign || isDraw);
+      if (!hasMate && !hasTimeWinner && !hasResign && !isDraw) return;
+      if (hasResign) { endTitle.textContent = `Ganan las ${resignedWinner === "w" ? "Blancas" : "Negras"}`; endSubtitle.textContent = "Victoria por rendición"; }
+      else if (hasTimeWinner) { endTitle.textContent = `Ganan las ${timeOutWinner === "w" ? "Blancas" : "Negras"}`; endSubtitle.textContent = "Victoria por tiempo"; }
       else if (hasMate) { endTitle.textContent = `Ganan las ${liveGame.turn() === "w" ? "Negras" : "Blancas"}`; endSubtitle.textContent = `Jaque mate en ${historySAN.length} movimientos`; }
       else {
         endTitle.textContent = "Partida en tablas";
@@ -2527,7 +2967,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     }
 
     function applyMove(moveObj) {
-      if (timeOutWinner) return;
+      if (timeOutWinner || resignedWinner) return;
       const result = liveGame.move(moveObj);
       if (!result) return;
       historyFEN.push(liveGame.fen()); historySAN.push(result.san);
@@ -2659,16 +3099,16 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     }
 
     function resetMatch() {
-      stopPlayback(); stopClock(); botThinking = false; sfCallback = null; clockStarted = false; timeOutWinner = null;
+      stopPlayback(); stopClock(); botThinking = false; sfCallback = null; clockStarted = false; timeOutWinner = null; resignedWinner = null;
       matchResultRecorded = false;
       replayUnlocked = false; replayAnalyzed = false; isAnalyzingReplay = false; arrowMode = false; arrowDragStart = null; customArrows = [];
       liveGame.reset(); historyFEN = [liveGame.fen()]; historySAN = []; historyMoves = []; redoStack = []; viewIndex = 0;
       selectedSquare = null; legalTargets.clear(); pendingPromotion = null; promoModal.classList.remove("open");
       whiteTimeSec = timeMinutes * 60; blackTimeSec = timeMinutes * 60;
       const isBot = gameMode === "bot";
-      flipBtn.style.display = isBot ? "none" : ""; toolbar.classList.toggle("two-cols", isBot); flipped = isBot && playerColor === "b";
+      flipBtn.style.display = isBot ? "none" : "";  flipped = isBot && playerColor === "b";
       if (gameMode === "sandbox") { sandboxBotEnabled = false; sbEloRow.classList.remove("open"); updateSandboxBotUI(); buildSandboxPalette(); }
-      drawBoard(); startClockIfNeeded();
+      renderProfileUI(); drawBoard(); startClockIfNeeded();
       if (isBot && playerColor === "b") requestBotMove();
     }
 
@@ -2791,7 +3231,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
         gameMode = "bot";
         modeTitle.textContent = `Sandbox vs Bot ${botElo}`;
         flipBtn.style.display = "none";
-        toolbar.classList.toggle("two-cols", true);
+        
         flipped = playerColor === "b";
         matchResultRecorded = false;
         if (botElo >= 1320) initStockfish();
@@ -2803,7 +3243,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
         gameMode = "person";
         modeTitle.textContent = "Sandbox (Solo)";
         flipBtn.style.display = "";
-        toolbar.classList.toggle("two-cols", false);
+        
         syncSandboxHistory();
         drawBoard();
         showToast("¡Partida iniciada desde sandbox!");
@@ -2836,7 +3276,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
         }
         return;
       }
-      if (!isAtLiveEnd() || liveGame.game_over() || timeOutWinner) return;
+      if (!isAtLiveEnd() || liveGame.game_over() || timeOutWinner || resignedWinner) return;
       if (gameMode === "bot" && liveGame.turn() !== playerColor) return;
       if (selectedSquare && legalTargets.has(square)) {
         if (legalTargets.get(square).some((m) => m.promotion)) { openPromotionModal(selectedSquare, square, liveGame.turn()); return; }
@@ -2890,9 +3330,119 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
     window.addEventListener("online", () => { sfFailed = false; if (gameMode === "bot" && botElo >= 1320) initStockfish(); });
     window.addEventListener("offline", () => { sfFailed = true; });
 
+
+    // --- Perfil: nombre y foto redimensionada a 128x128 ---
+    profileNameInput.addEventListener("input", () => {
+      appState.playerName = profileNameInput.value.trim() || "Jugador";
+      saveAppState();
+      playerBarName.textContent = appState.playerName;
+      updateCapturesPanels();
+    });
+
+    oppNameInput.addEventListener("input", () => {
+      appState.opponentName = oppNameInput.value.trim() || "Oponente";
+      saveAppState();
+      updateCapturesPanels();
+    });
+
+    profileAvatarBtn.addEventListener("click", () => avatarFileInput.click());
+
+    avatarFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const size = 128;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          appState.playerAvatar = canvas.toDataURL("image/jpeg", 0.82);
+          saveAppState();
+          renderProfileUI();
+          showToast("Foto de perfil actualizada");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    removeAvatarBtn.addEventListener("click", () => {
+      appState.playerAvatar = "";
+      avatarFileInput.value = "";
+      saveAppState();
+      renderProfileUI();
+      showToast("Foto de perfil quitada");
+    });
+
+    // --- Selector de bots por categoría ---
+    function renderBotTierList(tierKey) {
+      selectedBotTier = tierKey;
+      botTierTabs.querySelectorAll(".bot-tier-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tier === tierKey);
+      });
+
+      if (tierKey === "computadora") {
+        botListGrid.innerHTML = "";
+        botListGrid.style.display = "none";
+        botCustomBox.classList.add("open");
+        eloSlider.value = botElo;
+        eloValue.textContent = `${botElo} Elo`;
+        return;
+      }
+
+      botCustomBox.classList.remove("open");
+      botListGrid.style.display = "grid";
+      botListGrid.innerHTML = "";
+      const tier = BOT_TIERS[tierKey] || BOT_TIERS.avanzado;
+      if (!tier.bots.some((b) => b.elo === botElo)) {
+        botElo = tier.bots[0].elo;
+      }
+      tier.bots.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bot-option-btn" + (botElo === b.elo ? " active" : "");
+        btn.innerHTML = `<span>${b.name}</span><strong>${b.elo}</strong>`;
+        btn.addEventListener("click", () => {
+          botElo = b.elo;
+          botListGrid.querySelectorAll(".bot-option-btn").forEach((x) => x.classList.remove("active"));
+          btn.classList.add("active");
+        });
+        botListGrid.appendChild(btn);
+      });
+    }
+
+    botTierTabs.querySelectorAll(".bot-tier-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderBotTierList(btn.dataset.tier));
+    });
+
+    // --- Botón Rendirse ---
+    resignBtn.addEventListener("click", () => {
+      if (gameMode === "sandbox" || liveGame.game_over() || timeOutWinner || resignedWinner) return;
+      stopClock();
+      botThinking = false;
+      const losingColor = gameMode === "bot" ? playerColor : liveGame.turn();
+      resignedWinner = losingColor === "w" ? "b" : "w";
+      playChessSound("timeout");
+      if (gameMode === "bot") {
+        recordBotMatchResult(false);
+      }
+      replayUnlocked = true;
+      drawBoard();
+      showToast("Te rendiste. Repetición disponible.");
+    });
+
     loadAppState();
     applyColorsToUI();
     renderStatsAndStreak();
+    renderProfileUI();
+    renderBotTierList(selectedBotTier);
     drawBoard();
   </script>
   <script>
