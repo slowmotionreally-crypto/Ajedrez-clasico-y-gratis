@@ -1,4 +1,4 @@
-const CACHE_NAME = "ajedrez-apkbro-v1";
+const CACHE_NAME = "ajedrez-apkbro-v2";
 const ASSETS = [
   "./",
   "./index.html",
