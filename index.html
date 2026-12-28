@@ -1374,6 +1374,512 @@
       gap: 6px;
     }
 
+
+    /* --- Contenedor inferior: Capturas + Perfil + Panel de Reacción --- */
+    .bottom-player-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .bottom-player-left {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .reaction-panel {
+      display: none;
+      width: 108px;
+      min-width: 108px;
+      aspect-ratio: 1 / 1;
+      background: #1a1b24;
+      border: 2px solid #3c3c4f;
+      border-radius: 12px;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+      align-self: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body[data-theme="spiderman"] .reaction-panel,
+    body[data-theme="cats"] .reaction-panel,
+    body[data-theme="cats-gray"] .reaction-panel {
+      display: flex;
+    }
+
+    body[data-theme="spiderman"] .reaction-panel {
+      background: linear-gradient(145deg, #1b2238, #2b0f14);
+      border: 2px solid #ef4444;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35), inset 0 0 8px rgba(37, 99, 235, 0.35);
+    }
+
+    body[data-theme="cats"] .reaction-panel {
+      background: linear-gradient(145deg, #fff1f2, #fde2e4);
+      border: 2px solid #f9a8d4;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
+    }
+
+    .reaction-pin-host {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .reaction-pin-host svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .reaction-pin-host .extra {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .reaction-pin-host .floating {
+      animation: pinFloat 2.5s ease-in-out infinite;
+      transform-origin: 170px 140px;
+    }
+
+    .reaction-pin-host .shadow {
+      animation: pinShadow 2.5s ease-in-out infinite;
+      transform-origin: 170px 236px;
+    }
+
+    .reaction-pin-host .sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+
+    /* Estados compartidos para pines (Spiderman & Gato) */
+    .reaction-pin-host.state-original .eyes-normal { opacity: 1; }
+    .reaction-pin-host.state-mirar-lados .eyes-normal { opacity: 1; }
+    .reaction-pin-host.state-mirar-lados .web-and-eyes,
+    .reaction-pin-host.state-mirar-lados .face-features {
+      animation: pinLookSides 3.1s ease-in-out infinite;
+    }
+    .reaction-pin-host.state-mirar-lados .whiskers-group {
+      animation: pinLookSidesWhiskers 3.1s ease-in-out infinite;
+    }
+
+    .reaction-pin-host.state-pulgar-arriba .eyes-normal,
+    .reaction-pin-host.state-aplaudiendo .eyes-normal { opacity: 0; }
+    .reaction-pin-host.state-pulgar-arriba .eyes-happy,
+    .reaction-pin-host.state-aplaudiendo .eyes-happy { opacity: 1; }
+    .reaction-pin-host.state-pulgar-arriba .sparkles,
+    .reaction-pin-host.state-aplaudiendo .sparkles { opacity: 1; }
+
+    .reaction-pin-host.state-pulgar-arriba .sparkle-1,
+    .reaction-pin-host.state-aplaudiendo .sparkle-1 { animation: pinTwinkle 1.8s ease-in-out 0s infinite; }
+    .reaction-pin-host.state-pulgar-arriba .sparkle-2,
+    .reaction-pin-host.state-aplaudiendo .sparkle-2 { animation: pinTwinkle 2.4s ease-in-out 0.6s infinite; }
+    .reaction-pin-host.state-pulgar-arriba .sparkle-3,
+    .reaction-pin-host.state-aplaudiendo .sparkle-3 { animation: pinTwinkle 1.5s ease-in-out 1.1s infinite; }
+    .reaction-pin-host.state-pulgar-arriba .sparkle-4,
+    .reaction-pin-host.state-aplaudiendo .sparkle-4 { animation: pinTwinkle 2.9s ease-in-out 0.35s infinite; }
+    .reaction-pin-host.state-pulgar-arriba .sparkle-5,
+    .reaction-pin-host.state-aplaudiendo .sparkle-5 { animation: pinTwinkle 2.1s ease-in-out 1.45s infinite; }
+
+    .reaction-pin-host.state-pulgar-arriba .head-shell {
+      animation: pinNodRight 1.5s ease-in-out infinite;
+      transform-origin: 170px 150px;
+    }
+    .reaction-pin-host.state-pulgar-arriba .hand-thumbs-up {
+      opacity: 1;
+      animation: pinThumbsBounce 1.15s ease-in-out infinite;
+      transform-origin: 96px 195px;
+    }
+
+    .reaction-pin-host.state-aplaudiendo .head-shell {
+      animation: pinNodRight 1.35s ease-in-out infinite;
+      transform-origin: 170px 150px;
+    }
+    .reaction-pin-host.state-aplaudiendo .hand-clap { opacity: 1; }
+    .reaction-pin-host.state-aplaudiendo .clap-hand-back {
+      animation: pinClapBack 0.52s ease-in-out infinite alternate;
+      transform-origin: 84px 176px;
+    }
+    .reaction-pin-host.state-aplaudiendo .clap-hand-front {
+      animation: pinClapFront 0.52s ease-in-out infinite alternate;
+      transform-origin: 118px 178px;
+    }
+
+    .reaction-pin-host.state-llorando .eyes-normal { opacity: 0; }
+    .reaction-pin-host.state-llorando .eyes-crying { opacity: 1; }
+    .reaction-pin-host.state-llorando .mouth-normal { opacity: 0; }
+    .reaction-pin-host.state-llorando .mouth-sad { opacity: 1; }
+    .reaction-pin-host.state-llorando .tears-stream {
+      opacity: 1;
+      animation: pinTearFlow 0.9s ease-in-out infinite;
+      transform-origin: 170px 145px;
+    }
+    .reaction-pin-host.state-llorando .head-shell {
+      animation: pinCrySob 0.42s ease-in-out infinite;
+      transform-origin: 170px 135px;
+    }
+
+    .reaction-pin-host.state-enojo .eyes-normal { opacity: 0; }
+    .reaction-pin-host.state-enojo .eyes-angry { opacity: 1; }
+    .reaction-pin-host.state-enojo .mouth-normal { opacity: 0; }
+    .reaction-pin-host.state-enojo .mouth-sad { opacity: 1; }
+    .reaction-pin-host.state-enojo .steam-group { opacity: 1; }
+    .reaction-pin-host.state-enojo .steam-left {
+      animation: pinPuffLeft 1.05s ease-out infinite;
+      transform-origin: 92px 104px;
+    }
+    .reaction-pin-host.state-enojo .steam-right {
+      animation: pinPuffRight 1.05s ease-out infinite;
+      transform-origin: 248px 104px;
+    }
+    .reaction-pin-host.state-enojo .head-shell {
+      animation: pinAngryShake 0.24s ease-in-out infinite;
+      transform-origin: 170px 135px;
+    }
+    .reaction-pin-host.state-enojo .angry-rim {
+      opacity: 1;
+      animation: pinDarkRedRim 6s ease-in-out infinite;
+    }
+
+    .reaction-pin-host.state-nervioso .eyes-normal { opacity: 1; }
+    .reaction-pin-host.state-nervioso .sweat-drop {
+      opacity: 1;
+      animation: pinSweatBob 1.5s ease-in-out infinite;
+      transform-origin: 242px 82px;
+    }
+    .reaction-pin-host.state-nervioso .web-and-eyes,
+    .reaction-pin-host.state-nervioso .face-features {
+      animation: pinNervousGlance 1.7s ease-in-out infinite;
+    }
+    .reaction-pin-host.state-nervioso .whiskers-group {
+      animation: pinNervousWhiskers 1.7s ease-in-out infinite;
+    }
+
+    @keyframes pinFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    @keyframes pinShadow { 0%, 100% { transform: scaleX(1); opacity: 0.48; } 50% { transform: scaleX(0.86); opacity: 0.32; } }
+    @keyframes pinLookSides { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(-14px); } 50% { transform: translateX(0px); } 75% { transform: translateX(14px); } }
+    @keyframes pinLookSidesWhiskers { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(-5px); } 50% { transform: translateX(0px); } 75% { transform: translateX(5px); } }
+    @keyframes pinNervousGlance { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(-7px, 2px); } 75% { transform: translate(7px, 2px); } }
+    @keyframes pinNervousWhiskers { 0%, 100% { transform: translate(0px, 0px); } 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, 1px); } }
+    @keyframes pinNodRight { 0%, 100% { transform: rotate(8deg) translateY(0px); } 50% { transform: rotate(11.5deg) translateY(7px); } }
+    @keyframes pinThumbsBounce { 0%, 100% { transform: rotate(-5deg) translateY(0px); } 50% { transform: rotate(4deg) translateY(-8px); } }
+    @keyframes pinClapBack { 0% { transform: rotate(-18deg) translate(-7px, 3px); } 100% { transform: rotate(6deg) translate(5px, -2px); } }
+    @keyframes pinClapFront { 0% { transform: rotate(16deg) translate(7px, -2px); } 100% { transform: rotate(-8deg) translate(-5px, 3px); } }
+    @keyframes pinTwinkle { 0%, 100% { opacity: 0.08; } 45% { opacity: 1; } 75% { opacity: 0.35; } }
+    @keyframes pinTearFlow { 0%, 100% { transform: scaleY(0.95) translateY(0px); } 50% { transform: scaleY(1.06) translateY(4px); } }
+    @keyframes pinCrySob { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(2px) rotate(-1deg); } }
+    @keyframes pinPuffLeft { 0% { transform: translate(0, 0) scale(0.75); opacity: 0.95; } 100% { transform: translate(-24px, -18px) scale(1.22); opacity: 0; } }
+    @keyframes pinPuffRight { 0% { transform: translate(0, 0) scale(0.75); opacity: 0.95; } 100% { transform: translate(24px, -18px) scale(1.22); opacity: 0; } }
+    @keyframes pinAngryShake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-2.2deg); } 75% { transform: rotate(2.2deg); } }
+    @keyframes pinDarkRedRim { 0%, 12% { opacity: 0; } 28%, 68% { opacity: 0.72; } 88%, 100% { opacity: 0; } }
+    @keyframes pinSweatBob { 0%, 100% { transform: scale(0.5) translateY(0px) rotate(0deg); } 50% { transform: scale(0.5) translateY(-10px) rotate(4deg); } }
+
+    /* --- 1) Temática Spiderman: relojes azul y rojo --- */
+    body[data-theme="spiderman"] #whiteClockCard {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      border: 2px solid #60a5fa;
+      color: #eff6ff;
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+    }
+
+    body[data-theme="spiderman"] #whiteClockCard.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #93c5fd;
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.65);
+    }
+
+    body[data-theme="spiderman"] #blackClockCard {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      border: 2px solid #f87171;
+      color: #fef2f2;
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.4);
+    }
+
+    body[data-theme="spiderman"] #blackClockCard.active {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #fca5a5;
+      box-shadow: 0 0 14px rgba(248, 113, 113, 0.65);
+    }
+
+    /* --- 2) Temática Gatos: colores suaves y detalles tiernos --- */
+    body[data-theme="cats"] {
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .menu-screen {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffe4e6 100%);
+      border: 2px solid #f9a8d4;
+      box-shadow: 0 14px 32px rgba(244, 114, 182, 0.25);
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .menu-screen h1::before {
+      content: "🐾 ";
+    }
+
+    body[data-theme="cats"] .menu-screen h1::after {
+      content: " 🐱";
+    }
+
+    body[data-theme="cats"] .menu-btn,
+    body[data-theme="cats"] .time-btn,
+    body[data-theme="cats"] .theme-btn,
+    body[data-theme="cats"] .bot-tier-btn,
+    body[data-theme="cats"] .bot-option-btn,
+    body[data-theme="cats"] .color-btn {
+      background: #fff5f7;
+      border: 2px solid #f9a8d4;
+      color: #5c3a42;
+      border-radius: 16px;
+    }
+
+    body[data-theme="cats"] .menu-btn.primary,
+    body[data-theme="cats"] .time-btn.active,
+    body[data-theme="cats"] .theme-btn.active,
+    body[data-theme="cats"] .bot-tier-btn.active,
+    body[data-theme="cats"] .bot-option-btn.active,
+    body[data-theme="cats"] .color-btn.active {
+      background: #f472b6;
+      border-color: #ec4899;
+      color: #ffffff;
+    }
+
+    body[data-theme="cats"] .stats-strip,
+    body[data-theme="cats"] .time-box,
+    body[data-theme="cats"] .custom-box,
+    body[data-theme="cats"] .bot-config,
+    body[data-theme="cats"] .profile-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid #fbcfe8;
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .stat-label,
+    body[data-theme="cats"] .time-title,
+    body[data-theme="cats"] .profile-sub-row,
+    body[data-theme="cats"] .greeting,
+    body[data-theme="cats"] .bot-config label {
+      color: #7c525c;
+    }
+
+    body[data-theme="cats"] .profile-name-input {
+      background: #ffffff;
+      border-color: #f9a8d4;
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .game-screen button {
+      background: #fff1f2;
+      border: 2px solid #f9a8d4;
+      color: #5c3a42;
+      border-radius: 14px;
+    }
+
+    body[data-theme="cats"] .game-screen .resign-btn {
+      background: #ffe4e6;
+      border-color: #fb7185;
+      color: #9f1239;
+    }
+
+    body[data-theme="cats"] .player-bar,
+    body[data-theme="cats"] .capture-panel,
+    body[data-theme="cats"] .clock-card,
+    body[data-theme="cats"] .replay-panel,
+    body[data-theme="cats"] .sandbox-panel {
+      background: #fff5f7;
+      border: 1.5px solid #fbcfe8;
+      color: #4a3531;
+      border-radius: 14px;
+    }
+
+    body[data-theme="cats"] .player-bar-name,
+    body[data-theme="cats"] .capture-title,
+    body[data-theme="cats"] .status,
+    body[data-theme="cats"] .game-title {
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .status {
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
+    }
+
+    body[data-theme="cats"] .player-bar-opp-input {
+      background: #ffffff;
+      border-color: #f9a8d4;
+      color: #4a3531;
+    }
+
+    body[data-theme="cats"] .clock-card.active {
+      background: #fce7f3;
+      border-color: #ec4899;
+    }
+
+    /* --- 2b) Temática Gatos Gris: paleta del pin de gato --- */
+    body[data-theme="cats-gray"] .reaction-panel {
+      background: linear-gradient(145deg, #bab0a6, #8c8075);
+      border: 2px solid #4a1408;
+      box-shadow: 0 4px 12px rgba(74, 20, 8, 0.35);
+    }
+
+    body[data-theme="cats-gray"] .menu-screen {
+      background: linear-gradient(180deg, #3f3934 0%, #2d2825 100%);
+      border: 2px solid #a99d92;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      color: #f3ede7;
+    }
+
+    body[data-theme="cats-gray"] .menu-screen h1::before {
+      content: "🐾 ";
+    }
+
+    body[data-theme="cats-gray"] .menu-screen h1::after {
+      content: " 🐱";
+    }
+
+    body[data-theme="cats-gray"] .menu-btn,
+    body[data-theme="cats-gray"] .time-btn,
+    body[data-theme="cats-gray"] .theme-btn,
+    body[data-theme="cats-gray"] .bot-tier-btn,
+    body[data-theme="cats-gray"] .bot-option-btn,
+    body[data-theme="cats-gray"] .color-btn {
+      background: #4e4640;
+      border: 2px solid #a99d92;
+      color: #f3ede7;
+      border-radius: 16px;
+    }
+
+    body[data-theme="cats-gray"] .menu-btn.primary,
+    body[data-theme="cats-gray"] .time-btn.active,
+    body[data-theme="cats-gray"] .theme-btn.active,
+    body[data-theme="cats-gray"] .bot-tier-btn.active,
+    body[data-theme="cats-gray"] .bot-option-btn.active,
+    body[data-theme="cats-gray"] .color-btn.active {
+      background: #8c8075;
+      border-color: #d99b9b;
+      color: #ffffff;
+    }
+
+    body[data-theme="cats-gray"] .stats-strip,
+    body[data-theme="cats-gray"] .time-box,
+    body[data-theme="cats-gray"] .custom-box,
+    body[data-theme="cats-gray"] .bot-config,
+    body[data-theme="cats-gray"] .profile-card {
+      background: rgba(104, 93, 84, 0.42);
+      border: 1.5px solid #968a7f;
+      color: #f3ede7;
+    }
+
+    body[data-theme="cats-gray"] .profile-name-input,
+    body[data-theme="cats-gray"] .player-bar-opp-input {
+      background: #2d2825;
+      border-color: #a99d92;
+      color: #f3ede7;
+    }
+
+    body[data-theme="cats-gray"] .game-screen button {
+      background: #4e4640;
+      border: 2px solid #a99d92;
+      color: #f3ede7;
+      border-radius: 14px;
+    }
+
+    body[data-theme="cats-gray"] .player-bar,
+    body[data-theme="cats-gray"] .capture-panel,
+    body[data-theme="cats-gray"] .clock-card,
+    body[data-theme="cats-gray"] .replay-panel,
+    body[data-theme="cats-gray"] .sandbox-panel {
+      background: #3a3531;
+      border: 1.5px solid #968a7f;
+      color: #f3ede7;
+      border-radius: 14px;
+    }
+
+    body[data-theme="cats-gray"] .clock-card.active {
+      background: #685d54;
+      border-color: #d99b9b;
+    }
+
+
+    /* --- 3) Temática Arcade: estilo retro 8-bit con pixeles en botones --- */
+    body[data-theme="arcade"] {
+      font-family: "Courier New", ui-monospace, monospace;
+      letter-spacing: 0.4px;
+    }
+
+    body[data-theme="arcade"] .menu-screen {
+      background: #14082b;
+      border: 4px solid #22d3ee;
+      border-radius: 0;
+      box-shadow: 0 0 0 4px #090314, 0 0 0 8px #ec4899, 0 0 28px rgba(34, 211, 238, 0.45);
+    }
+
+    body[data-theme="arcade"] .menu-screen h1 {
+      color: #facc15;
+      text-shadow: 3px 3px 0 #ec4899, 5px 5px 0 #000000;
+      text-transform: uppercase;
+    }
+
+    body[data-theme="arcade"] .menu-btn,
+    body[data-theme="arcade"] .time-btn,
+    body[data-theme="arcade"] .theme-btn,
+    body[data-theme="arcade"] .bot-tier-btn,
+    body[data-theme="arcade"] .bot-option-btn,
+    body[data-theme="arcade"] .color-btn,
+    body[data-theme="arcade"] .game-screen button {
+      border-radius: 0 !important;
+      border: 3px solid #22d3ee;
+      background: #1d103d;
+      color: #e0f2fe;
+      text-transform: uppercase;
+      font-weight: 800;
+      box-shadow: 4px 4px 0 #000000, inset -3px -3px 0 rgba(0, 0, 0, 0.45), inset 3px 3px 0 rgba(255, 255, 255, 0.14);
+      image-rendering: pixelated;
+    }
+
+    body[data-theme="arcade"] .menu-btn.primary,
+    body[data-theme="arcade"] .time-btn.active,
+    body[data-theme="arcade"] .theme-btn.active,
+    body[data-theme="arcade"] .bot-tier-btn.active,
+    body[data-theme="arcade"] .bot-option-btn.active,
+    body[data-theme="arcade"] .color-btn.active,
+    body[data-theme="arcade"] .game-screen button.active-tool {
+      background: #ec4899;
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 4px 4px 0 #000000, inset -3px -3px 0 #9d174d, inset 3px 3px 0 #fbcfe8;
+    }
+
+    body[data-theme="arcade"] .menu-btn:active:not(:disabled),
+    body[data-theme="arcade"] .game-screen button:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 #000000;
+    }
+
+    body[data-theme="arcade"] .stats-strip,
+    body[data-theme="arcade"] .time-box,
+    body[data-theme="arcade"] .custom-box,
+    body[data-theme="arcade"] .bot-config,
+    body[data-theme="arcade"] .profile-card,
+    body[data-theme="arcade"] .player-bar,
+    body[data-theme="arcade"] .capture-panel,
+    body[data-theme="arcade"] .clock-card,
+    body[data-theme="arcade"] .replay-panel,
+    body[data-theme="arcade"] .board-container {
+      border-radius: 0 !important;
+      border: 3px solid #a855f7;
+      box-shadow: 4px 4px 0 #000000;
+    }
+
   </style>
 </head>
 <body data-theme="classic">
@@ -1484,7 +1990,9 @@
           <button type="button" class="theme-btn" data-theme="spring">Primavera</button>
           <button type="button" class="theme-btn" data-theme="spiderman">Spiderman</button>
           <button type="button" class="theme-btn" data-theme="rain">Lluvia</button>
-          <button type="button" class="theme-btn" data-theme="arcade">Arcade Pixel Art</button>
+          <button type="button" class="theme-btn" data-theme="arcade">Arcade</button>
+          <button type="button" class="theme-btn" data-theme="cats">Gatos Rosa 🐱</button>
+          <button type="button" class="theme-btn" data-theme="cats-gray">Gatos Gris 🐾</button>
         </div>
 
         <span class="time-title" style="margin-top:4px;">Colores manuales</span>
@@ -1570,21 +2078,29 @@
         <div class="board-theme-overlay" id="boardThemeOverlay"></div>
       </div>
 
-      <div class="capture-panel" id="capBottomPanel">
-        <div class="capture-title">
-          <span id="capBottomLabel">Capturas Jugador</span>
-          <span class="adv-badge" id="capBottomAdv"></span>
-        </div>
-        <div class="capture-pieces" id="capBottomPieces"></div>
-      </div>
-
-      <div class="player-bar" id="playerProfileBar">
-        <div class="player-bar-left">
-          <div class="player-bar-avatar" id="playerBarAvatar">
-            <span id="playerBarAvatarFallback">♙</span>
-            <img id="playerBarAvatarImg" alt="Avatar" style="display:none;">
+      <div class="bottom-player-row" id="bottomPlayerRow">
+        <div class="bottom-player-left">
+          <div class="capture-panel" id="capBottomPanel">
+            <div class="capture-title">
+              <span id="capBottomLabel">Capturas Jugador</span>
+              <span class="adv-badge" id="capBottomAdv"></span>
+            </div>
+            <div class="capture-pieces" id="capBottomPieces"></div>
           </div>
-          <span class="player-bar-name" id="playerBarName">Jugador</span>
+
+          <div class="player-bar" id="playerProfileBar">
+            <div class="player-bar-left">
+              <div class="player-bar-avatar" id="playerBarAvatar">
+                <span id="playerBarAvatarFallback">♙</span>
+                <img id="playerBarAvatarImg" alt="Avatar" style="display:none;">
+              </div>
+              <span class="player-bar-name" id="playerBarName">Jugador</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reaction-panel" id="reactionPanel" aria-label="Panel de reacciones">
+          <div class="reaction-pin-host state-original" id="reactionPinHost"></div>
         </div>
       </div>
 
@@ -1794,7 +2310,9 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       spring:    { name: "Primavera",         pageBg: "#14261c", menu: "#1f3d2b", board: "#65a30d", piece: "#fdf2f8", accent: "#ec4899", accentBorder: "#f9a8d4" },
       spiderman: { name: "Spiderman",         pageBg: "#120912", menu: "#7f1d1d", board: "#1d4ed8", piece: "#f8fafc", accent: "#dc2626", accentBorder: "#f87171" },
       rain:      { name: "Lluvia",            pageBg: "#0b1320", menu: "#1e293b", board: "#334155", piece: "#e2e8f0", accent: "#60a5fa", accentBorder: "#93c5fd" },
-      arcade:    { name: "Arcade Pixel Art",  pageBg: "#090518", menu: "#1b1138", board: "#9333ea", piece: "#22d3ee", accent: "#ec4899", accentBorder: "#f472b6" }
+      arcade:    { name: "Arcade",            pageBg: "#090518", menu: "#14082b", board: "#7e22ce", piece: "#22d3ee", accent: "#ec4899", accentBorder: "#fde047" },
+      cats:      { name: "Gatos Rosa",        pageBg: "#fff1f2", menu: "#ffe4e6", board: "#d8b4a0", piece: "#ffffff", accent: "#f472b6", accentBorder: "#f9a8d4" },
+      "cats-gray": { name: "Gatos Gris",      pageBg: "#1f1d1b", menu: "#3a3531", board: "#8c8075", piece: "#d9d2cb", accent: "#a99d92", accentBorder: "#d99b9b" }
     };
 
     const menuScreen = document.getElementById("menuScreen");
@@ -2052,6 +2570,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
         btn.classList.toggle("active", btn.dataset.theme === themeKey);
       });
 
+      if (typeof mountReactionPinForTheme === "function") mountReactionPinForTheme();
       if (themeKey === "classic") return;
 
       if (themeKey === "rain") {
@@ -2090,6 +2609,21 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
           leaf.style.animationDuration = `${5 + (i % 4) * 1.3}s`;
           leaf.style.animationDelay = `${(i % 5) * -1}s`;
           themeFxLayer.appendChild(leaf);
+        }
+      } else if (themeKey === "cats" || themeKey === "cats-gray") {
+        const pawItems = ["🐾", "🐱", "💗"];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("div");
+          el.className = "fx-particle";
+          el.textContent = pawItems[i % pawItems.length];
+          el.style.left = `${(i * 6.4) % 100}%`;
+          el.style.fontSize = `${14 + (i % 3) * 4}px`;
+          el.style.opacity = "0.55";
+          el.style.setProperty("--drift", `${(i % 2 === 0 ? 1 : -1) * 32}px`);
+          el.style.setProperty("--spin", "180deg");
+          el.style.animationDuration = `${5.5 + (i % 4) * 1.4}s`;
+          el.style.animationDelay = `${(i % 5) * -1.1}s`;
+          themeFxLayer.appendChild(el);
         }
       } else if (themeKey === "spring") {
         for (let i = 0; i < 18; i++) {
@@ -2986,6 +3520,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
         if (liveGame.in_checkmate()) { const winnerColor = liveGame.turn() === "w" ? "b" : "w"; recordBotMatchResult(winnerColor === playerColor); }
         else if (gameMode === "bot") matchResultRecorded = true;
       } else if (!clockStarted && requiresFirstWhiteMoveForClock()) startClockIfNeeded();
+      if (typeof evaluateReactionAfterMove === "function") evaluateReactionAfterMove(result);
       drawBoard();
       if (gameMode === "bot" && !liveGame.game_over() && !timeOutWinner) requestBotMove();
     }
@@ -3108,6 +3643,7 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       const isBot = gameMode === "bot";
       flipBtn.style.display = isBot ? "none" : "";  flipped = isBot && playerColor === "b";
       if (gameMode === "sandbox") { sandboxBotEnabled = false; sbEloRow.classList.remove("open"); updateSandboxBotUI(); buildSandboxPalette(); }
+      if (typeof clearReactionTimers === "function") { clearReactionTimers(); mountReactionPinForTheme(); triggerReaction("original", 0); }
       renderProfileUI(); drawBoard(); startClockIfNeeded();
       if (isBot && playerColor === "b") requestBotMove();
     }
@@ -3433,10 +3969,504 @@ var Chess=function(r){var u="b",s="w",l=-1,_="p",A="n",S="b",m="r",y="q",p="k",t
       if (gameMode === "bot") {
         recordBotMatchResult(false);
       }
+      if (typeof triggerReaction === "function") triggerReaction("llorando", 0);
       replayUnlocked = true;
       drawBoard();
       showToast("Te rendiste. Repetición disponible.");
     });
+
+
+    // --- Panel de Reacciones (Spiderman y Gatos) ---
+    const reactionPinHost = document.getElementById("reactionPinHost");
+    const SPIDEY_PIN_SVG = `<svg id="spidey-pin" viewBox="0 0 340 265">
+        <defs>
+          <radialGradient id="spideyRed" cx="50%" cy="38%" r="62%">
+            <stop offset="0%" stop-color="#ff1c1c" />
+            <stop offset="62%" stop-color="#e80606" />
+            <stop offset="92%" stop-color="#ba0000" />
+            <stop offset="100%" stop-color="#7d0000" />
+          </radialGradient>
+
+          <radialGradient id="spideyRedBack" cx="55%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#d60808" />
+            <stop offset="70%" stop-color="#a80202" />
+            <stop offset="100%" stop-color="#6b0000" />
+          </radialGradient>
+
+          <radialGradient id="angryDarkRim" cx="50%" cy="50%" r="52%">
+            <stop offset="62%" stop-color="#5c0000" stop-opacity="0" />
+            <stop offset="88%" stop-color="#4d0000" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#2b0000" stop-opacity="0.95" />
+          </radialGradient>
+
+          <clipPath id="headClip">
+            <circle cx="170" cy="134" r="78" />
+          </clipPath>
+        </defs>
+
+        <!-- Sombra elíptica suave -->
+        <ellipse class="shadow" cx="170" cy="236" rx="64" ry="10.5" fill="#3a3e46" />
+
+        <!-- Destellos fijos con resplandor independiente -->
+        <g class="extra sparkles">
+          <path class="sparkle sparkle-1"
+                d="M128,22 Q132,36 146,40 Q132,44 128,58 Q124,44 110,40 Q124,36 128,22 Z"
+                fill="#f5b81c" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-2"
+                d="M320,54 Q325,72 343,77 Q325,82 320,100 Q315,82 297,77 Q315,72 320,54 Z"
+                fill="#f7c127" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-3"
+                d="M324,178 Q327,190 339,193 Q327,196 324,208 Q321,196 309,193 Q321,190 324,178 Z"
+                fill="#f5b81c" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-4"
+                d="M56,66 Q58,74 66,76 Q58,78 56,86 Q54,78 46,76 Q54,74 56,66 Z"
+                fill="#c9a54b" />
+          <path class="sparkle sparkle-5"
+                d="M248,26 Q250,34 258,36 Q250,38 248,46 Q246,38 238,36 Q246,34 248,26 Z"
+                fill="#c9a54b" />
+        </g>
+
+        <!-- Vapor de enojo -->
+        <g class="extra steam-group">
+          <g class="steam-left">
+            <path d="M104,116 C86,126 62,118 58,98 C54,82 68,66 86,68 C94,55 114,58 120,74 C128,88 120,108 104,116 Z"
+                  fill="#cfd5dd" stroke="#121316" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="84" cy="92" r="17" fill="#f3f5f8" />
+          </g>
+          <g class="steam-right">
+            <path d="M236,116 C254,126 278,118 282,98 C286,82 272,66 254,68 C246,55 226,58 220,74 C212,88 220,108 236,116 Z"
+                  fill="#cfd5dd" stroke="#121316" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="256" cy="92" r="17" fill="#f3f5f8" />
+          </g>
+        </g>
+
+        <!-- Grupo flotante del personaje -->
+        <g class="floating">
+          <g class="head-shell">
+            <circle cx="170" cy="134" r="83" fill="url(#spideyRed)" stroke="#121316" stroke-width="11" />
+
+            <g clip-path="url(#headClip)">
+              <g class="web-and-eyes">
+                <g stroke="#121316" stroke-width="3.4" fill="none" stroke-linecap="round">
+                  <path d="M170,147 Q170,96 170,44" />
+                  <path d="M170,147 Q170,192 170,226" />
+                  <path d="M170,147 Q122,145 78,140" />
+                  <path d="M170,147 Q218,145 262,140" />
+                  <path d="M170,147 Q132,106 96,72" />
+                  <path d="M170,147 Q208,106 244,72" />
+                  <path d="M170,147 Q134,184 102,214" />
+                  <path d="M170,147 Q206,184 238,214" />
+                  <path d="M170,147 Q148,96 128,52" />
+                  <path d="M170,147 Q192,96 212,52" />
+                  <path d="M170,147 Q150,192 134,224" />
+                  <path d="M170,147 Q190,192 206,224" />
+                </g>
+
+                <g stroke="#121316" stroke-width="3.3" fill="none" stroke-linejoin="round">
+                  <path d="M153,134 Q161,128 170,130 Q179,128 187,134 Q192,147 187,160 Q179,165 170,163 Q161,165 153,160 Q148,147 153,134 Z" />
+                  <path d="M134,116 Q146,105 157,108 Q170,103 183,108 Q194,105 206,116 Q216,134 212,153 Q210,170 198,180 Q184,188 170,184 Q156,188 142,180 Q130,170 128,153 Q124,134 134,116 Z" />
+                  <path d="M114,96 Q128,82 144,85 Q157,76 170,79 Q183,76 196,85 Q212,82 226,96 Q240,118 238,144 Q240,172 224,193 Q206,208 188,205 Q179,213 170,210 Q161,213 152,205 Q134,208 116,193 Q100,172 102,144 Q100,118 114,96 Z" />
+                  <path d="M94,76 Q112,58 131,62 Q150,51 170,54 Q190,51 209,62 Q228,58 246,76" />
+                </g>
+
+                <g class="eyes-normal">
+                  <path d="M98,101 Q136,113 156,151 Q124,167 104,148 Q95,131 98,101 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="10.5" stroke-linejoin="round" />
+                  <path d="M242,101 Q204,113 184,151 Q216,167 236,148 Q245,131 242,101 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="10.5" stroke-linejoin="round" />
+                </g>
+
+                <g class="extra eyes-happy" fill="none" stroke-linecap="round">
+                  <path d="M106,138 Q134,94 156,138" stroke="#121316" stroke-width="19" />
+                  <path d="M106,138 Q134,94 156,138" stroke="#ffffff" stroke-width="9" />
+                  <path d="M184,138 Q206,94 234,138" stroke="#121316" stroke-width="19" />
+                  <path d="M184,138 Q206,94 234,138" stroke="#ffffff" stroke-width="9" />
+                </g>
+
+                <g class="extra eyes-angry">
+                  <path d="M102,100 L156,132 L149,152 Q112,155 98,128 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="9.5" stroke-linejoin="round" />
+                  <path d="M238,100 L184,132 L191,152 Q228,155 242,128 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="9.5" stroke-linejoin="round" />
+                </g>
+
+                <g class="extra eyes-crying">
+                  <path d="M106,122 Q132,126 154,133 L152,146 Q126,149 108,139 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="8" stroke-linejoin="round" />
+                  <path d="M234,122 Q208,126 186,133 L188,146 Q214,149 232,139 Z"
+                        fill="#ffffff" stroke="#121316" stroke-width="8" stroke-linejoin="round" />
+                </g>
+              </g>
+
+              <circle class="extra angry-rim" cx="170" cy="134" r="83" fill="url(#angryDarkRim)" />
+            </g>
+
+            <g class="extra tears-stream">
+              <path d="M116,144 L148,144 L148,195 C158,200 162,213 156,225 C148,238 118,238 110,225 C104,213 108,200 116,195 Z"
+                    fill="#16d4ff" stroke="#121316" stroke-width="7.5" stroke-linejoin="round" />
+              <circle cx="123" cy="215" r="6.5" fill="#ffffff" />
+
+              <path d="M192,144 L224,144 L224,195 C234,200 238,213 232,225 C224,238 194,238 186,225 C180,213 184,200 192,195 Z"
+                    fill="#16d4ff" stroke="#121316" stroke-width="7.5" stroke-linejoin="round" />
+              <circle cx="199" cy="215" r="6.5" fill="#ffffff" />
+            </g>
+
+            <g class="extra sweat-drop">
+              <path d="M254,14 C254,14 298,74 298,108 C298,133 278,152 254,152 C230,152 210,133 210,108 C210,74 254,14 254,14 Z"
+                    fill="#18d2ff" stroke="#121316" stroke-width="8.5" stroke-linejoin="round" />
+              <circle cx="236" cy="112" r="10.5" fill="#ffffff" />
+            </g>
+          </g>
+
+          <!-- Mano: Pulgar arriba -->
+          <g class="extra hand-thumbs-up">
+            <path d="M56,96 C56,84 74,84 76,98 L80,134 L108,134 C118,134 123,144 117,153 C124,159 122,171 114,176 C121,182 118,194 109,198 C113,207 106,216 95,216 L66,216 C56,216 50,208 50,196 L48,136 Z"
+                  fill="url(#spideyRed)" stroke="#121316" stroke-width="8.5" stroke-linejoin="round" />
+            <g stroke="#121316" stroke-width="3" fill="none">
+              <line x1="56" y1="114" x2="77" y2="114" />
+              <line x1="52" y1="153" x2="117" y2="153" />
+              <line x1="52" y1="176" x2="114" y2="176" />
+              <line x1="52" y1="198" x2="109" y2="198" />
+              <line x1="80" y1="134" x2="80" y2="216" />
+            </g>
+          </g>
+
+          <!-- Mano: Aplaudiendo -->
+          <g class="extra hand-clap">
+            <g class="clap-hand-back">
+              <path d="M62,122 C62,114 74,114 74,124 L74,148 L82,116 C84,107 96,109 94,119 L88,150 L102,124 C106,116 116,121 111,131 L98,160 L116,146 C124,140 130,149 122,157 L102,180 L100,202 L60,202 Z"
+                    fill="url(#spideyRedBack)" stroke="#121316" stroke-width="7.8" stroke-linejoin="round" />
+              <g stroke="#121316" stroke-width="2.8" fill="none">
+                <path d="M60,176 Q82,174 102,176" />
+                <path d="M74,148 Q74,175 74,202" />
+                <path d="M88,150 Q88,176 88,202" />
+              </g>
+            </g>
+
+            <g class="clap-hand-front">
+              <path d="M88,118 C88,110 100,110 100,120 L100,146 L108,112 C110,103 122,105 120,115 L114,148 L128,120 C132,112 142,117 137,127 L124,158 L142,144 C150,138 156,147 148,155 L128,178 L126,200 L86,200 Z"
+                    fill="url(#spideyRed)" stroke="#121316" stroke-width="7.8" stroke-linejoin="round" />
+              <g stroke="#121316" stroke-width="2.8" fill="none">
+                <path d="M86,174 Q108,172 128,174" />
+                <path d="M100,146 Q100,173 100,200" />
+                <path d="M114,148 Q114,174 114,200" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>`;
+    const CAT_PIN_SVG = `<svg id="cat-pin" viewBox="0 0 340 265">
+        <defs>
+          <radialGradient id="catFurGrad" cx="50%" cy="38%" r="65%">
+            <stop offset="0%" stop-color="#bab0a6" />
+            <stop offset="65%" stop-color="#a99d92" />
+            <stop offset="100%" stop-color="#8c8075" />
+          </radialGradient>
+
+          <radialGradient id="catFurBackGrad" cx="55%" cy="35%" r="68%">
+            <stop offset="0%" stop-color="#968a7f" />
+            <stop offset="100%" stop-color="#73675d" />
+          </radialGradient>
+
+          <radialGradient id="angryDarkRim" cx="50%" cy="50%" r="52%">
+            <stop offset="55%" stop-color="#8a0000" stop-opacity="0" />
+            <stop offset="85%" stop-color="#6e0000" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#3d0000" stop-opacity="0.92" />
+          </radialGradient>
+
+          <clipPath id="catHeadClip">
+            <path d="M 260 94
+                     C 374 94 446 168 446 276
+                     C 446 368 370 416 260 416
+                     C 150 416 74 368 74 276
+                     C 74 168 146 94 260 94 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Sombra elíptica suave -->
+        <ellipse class="shadow" cx="170" cy="236" rx="64" ry="10.5" fill="#3a3e46" />
+
+        <!-- Destellos fijos con resplandor independiente -->
+        <g class="extra sparkles">
+          <path class="sparkle sparkle-1"
+                d="M128,16 Q132,30 146,34 Q132,38 128,52 Q124,38 110,34 Q124,30 128,16 Z"
+                fill="#f5b81c" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-2"
+                d="M320,54 Q325,72 343,77 Q325,82 320,100 Q315,82 297,77 Q315,72 320,54 Z"
+                fill="#f7c127" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-3"
+                d="M324,178 Q327,190 339,193 Q327,196 324,208 Q321,196 309,193 Q321,190 324,178 Z"
+                fill="#f5b81c" stroke="#5c4209" stroke-width="1.5" />
+          <path class="sparkle sparkle-4"
+                d="M52,66 Q54,74 62,76 Q54,78 52,86 Q50,78 42,76 Q50,74 52,66 Z"
+                fill="#c9a54b" />
+          <path class="sparkle sparkle-5"
+                d="M248,20 Q250,28 258,30 Q250,32 248,40 Q246,32 238,30 Q246,28 248,20 Z"
+                fill="#c9a54b" />
+        </g>
+
+        <!-- Vapor de enojo -->
+        <g class="extra steam-group">
+          <g class="steam-left">
+            <path d="M104,116 C86,126 62,118 58,98 C54,82 68,66 86,68 C94,55 114,58 120,74 C128,88 120,108 104,116 Z"
+                  fill="#cfd5dd" stroke="#4a1408" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="84" cy="92" r="17" fill="#f3f5f8" />
+          </g>
+          <g class="steam-right">
+            <path d="M236,116 C254,126 278,118 282,98 C286,82 272,66 254,68 C246,55 226,58 220,74 C212,88 220,108 236,116 Z"
+                  fill="#cfd5dd" stroke="#4a1408" stroke-width="6" stroke-linejoin="round" />
+            <circle cx="256" cy="92" r="17" fill="#f3f5f8" />
+          </g>
+        </g>
+
+        <!-- Grupo flotante del personaje -->
+        <g class="floating">
+          <g class="head-shell">
+            <g transform="translate(58, 36) scale(0.43)">
+              <!-- Bigotes -->
+              <g class="whiskers-group">
+                <g stroke="#4a1408" stroke-width="14" stroke-linecap="round" fill="none">
+                  <line x1="88" y1="296" x2="34" y2="282" />
+                  <line x1="86" y1="322" x2="36" y2="340" />
+                </g>
+                <g stroke="#4a1408" stroke-width="14" stroke-linecap="round" fill="none">
+                  <line x1="432" y1="296" x2="486" y2="282" />
+                  <line x1="434" y1="322" x2="484" y2="340" />
+                </g>
+              </g>
+
+              <!-- Orejas -->
+              <path d="M 105 196 L 94 74 C 92 52 114 42 132 54 L 222 118 Z"
+                    fill="#a99d92" stroke="#4a1408" stroke-width="16" stroke-linejoin="round" />
+              <path d="M 415 196 L 426 74 C 428 52 406 42 388 54 L 298 118 Z"
+                    fill="#a99d92" stroke="#4a1408" stroke-width="16" stroke-linejoin="round" />
+
+              <!-- Cabeza base -->
+              <path d="M 260 94
+                       C 374 94 446 168 446 276
+                       C 446 368 370 416 260 416
+                       C 150 416 74 368 74 276
+                       C 74 168 146 94 260 94 Z"
+                    fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="16" stroke-linejoin="round" />
+
+              <!-- Interior recortado a la cabeza -->
+              <g clip-path="url(#catHeadClip)">
+                <!-- Franjas de la frente -->
+                <g fill="#685d54">
+                  <rect x="179" y="102" width="32" height="92" rx="16" />
+                  <rect x="244" y="96" width="32" height="86" rx="16" />
+                  <rect x="309" y="102" width="32" height="92" rx="16" />
+                </g>
+
+                <!-- Rasgos faciales animados (ojos y boca) -->
+                <g class="face-features">
+                  <!-- Ojos originales -->
+                  <g class="eyes-normal">
+                    <circle cx="164" cy="306" r="23" fill="#4a1408" />
+                    <circle cx="356" cy="306" r="23" fill="#4a1408" />
+                  </g>
+
+                  <!-- Ojos felices (arcos estilo ^ ^) -->
+                  <g class="extra eyes-happy" fill="none" stroke="#4a1408" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 136 312 Q 164 272 192 312" />
+                    <path d="M 328 312 Q 356 272 384 312" />
+                  </g>
+
+                  <!-- Ojos enojados -->
+                  <g class="extra eyes-angry">
+                    <path d="M 136 284 L 194 308 A 23 23 0 1 1 136 284 Z" fill="#4a1408" />
+                    <path d="M 384 284 L 326 308 A 23 23 0 1 0 384 284 Z" fill="#4a1408" />
+                    <line x1="132" y1="278" x2="198" y2="306" stroke="#4a1408" stroke-width="15" stroke-linecap="round" />
+                    <line x1="388" y1="278" x2="322" y2="306" stroke="#4a1408" stroke-width="15" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Ojos llorando (cerrados apretados > <) -->
+                  <g class="extra eyes-crying" fill="none" stroke="#4a1408" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M 140 288 L 184 306 L 140 324" />
+                    <path d="M 380 288 L 336 306 L 380 324" />
+                  </g>
+
+                  <!-- Boca / nariz original en W -->
+                  <path class="mouth-normal"
+                        d="M 260 292
+                           L 260 322
+                           C 260 335 248 342 239 337
+                           C 232 333 230 326 232 321
+                           M 260 322
+                           C 260 335 272 342 281 337
+                           C 288 333 290 326 288 321"
+                        fill="none" stroke="#4a1408" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Boca triste / enojada invertida -->
+                  <path class="extra mouth-sad"
+                        d="M 260 292 L 260 314 M 234 338 Q 260 312 286 338"
+                        fill="none" stroke="#4a1408" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+
+                <!-- Resplandor rojo de enojo -->
+                <circle class="extra angry-rim" cx="260" cy="265" r="210" fill="url(#angryDarkRim)" />
+              </g>
+            </g>
+
+            <!-- Cascadas de lágrimas (alineadas con los ojos del gato) -->
+            <g class="extra tears-stream">
+              <path d="M114,166 L142,166 L142,204 C150,209 154,220 148,230 C141,241 116,241 109,230 C103,220 107,209 114,204 Z"
+                    fill="#16d4ff" stroke="#4a1408" stroke-width="6.5" stroke-linejoin="round" />
+              <circle cx="120" cy="222" r="5.5" fill="#ffffff" />
+
+              <path d="M198,166 L226,166 L226,204 C234,209 238,220 232,230 C225,241 200,241 193,230 C187,220 191,209 198,204 Z"
+                    fill="#16d4ff" stroke="#4a1408" stroke-width="6.5" stroke-linejoin="round" />
+              <circle cx="204" cy="222" r="5.5" fill="#ffffff" />
+            </g>
+
+            <!-- Gota de sudor (nervioso) -->
+            <g class="extra sweat-drop">
+              <path d="M254,14 C254,14 298,74 298,108 C298,133 278,152 254,152 C230,152 210,133 210,108 C210,74 254,14 254,14 Z"
+                    fill="#18d2ff" stroke="#4a1408" stroke-width="8.5" stroke-linejoin="round" />
+              <circle cx="236" cy="112" r="10.5" fill="#ffffff" />
+            </g>
+          </g>
+
+          <!-- Patita de gato: Pulgar arriba -->
+          <g class="extra hand-thumbs-up">
+            <path d="M56,96 C56,84 74,84 76,98 L80,134 L108,134 C118,134 123,144 117,153 C124,159 122,171 114,176 C121,182 118,194 109,198 C113,207 106,216 95,216 L66,216 C56,216 50,208 50,196 L48,136 Z"
+                  fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="8.5" stroke-linejoin="round" />
+            <g stroke="#4a1408" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M 86 153 L 116 153" />
+              <path d="M 86 176 L 113 176" />
+              <path d="M 86 198 L 108 198" />
+            </g>
+            <ellipse cx="66" cy="108" rx="4.5" ry="6" fill="#d99b9b" />
+          </g>
+
+          <!-- Patitas de gato: Aplaudiendo (4 círculos unidos: 1 base moderada + 3 dedos amplios) -->
+          <g class="extra hand-clap">
+            <!-- Pata trasera: 4 círculos unidos + huellas solo en los 3 dedos -->
+            <g class="clap-hand-back">
+              <!-- Círculo de base (tamaño moderado) -->
+              <circle cx="80" cy="182" r="17.5" fill="url(#catFurBackGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <!-- 3 círculos de dedos unidos (proporcionados, no pequeños) -->
+              <circle cx="64" cy="158" r="12" fill="url(#catFurBackGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <circle cx="81" cy="153" r="12" fill="url(#catFurBackGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <circle cx="97" cy="160" r="12" fill="url(#catFurBackGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <!-- Huellas solo en los 3 dedos de la pata trasera -->
+              <circle cx="64" cy="158" r="5" fill="#d99b9b" />
+              <circle cx="81" cy="153" r="5" fill="#d99b9b" />
+              <circle cx="97" cy="160" r="5" fill="#d99b9b" />
+            </g>
+
+            <!-- Pata delantera: 4 círculos unidos sin huellas -->
+            <g class="clap-hand-front">
+              <!-- Círculo de base (tamaño moderado) -->
+              <circle cx="114" cy="178" r="17.5" fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <!-- 3 círculos de dedos unidos -->
+              <circle cx="98" cy="154" r="12" fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <circle cx="115" cy="149" r="12" fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="7.2" />
+              <circle cx="131" cy="156" r="12" fill="url(#catFurGrad)" stroke="#4a1408" stroke-width="7.2" />
+            </g>
+          </g>
+        </g>
+      </svg>`;
+
+    let currentPinState = "original";
+    let reactionTempTimer = null;
+    let reactionIdleTimer = null;
+    let reactionPinMountedTheme = null;
+
+    function getActivePlayerColorForReaction() {
+      return gameMode === "bot" ? playerColor : (flipped ? "b" : "w");
+    }
+
+    function mountReactionPinForTheme() {
+      if (!reactionPinHost) return;
+      if (appState.theme === "spiderman" && reactionPinMountedTheme !== "spiderman") {
+        reactionPinHost.innerHTML = SPIDEY_PIN_SVG;
+        reactionPinMountedTheme = "spiderman";
+        setPinState(currentPinState);
+      } else if ((appState.theme === "cats" || appState.theme === "cats-gray") && reactionPinMountedTheme !== "cats") {
+        reactionPinHost.innerHTML = CAT_PIN_SVG;
+        reactionPinMountedTheme = "cats";
+        setPinState(currentPinState);
+      } else if (appState.theme !== "spiderman" && appState.theme !== "cats" && appState.theme !== "cats-gray") {
+        reactionPinMountedTheme = null;
+      }
+    }
+
+    function setPinState(stateName) {
+      currentPinState = stateName;
+      if (!reactionPinHost) return;
+      reactionPinHost.className = "reaction-pin-host state-" + stateName;
+    }
+
+    function clearReactionTimers() {
+      clearTimeout(reactionTempTimer);
+      clearTimeout(reactionIdleTimer);
+      reactionTempTimer = null;
+      reactionIdleTimer = null;
+    }
+
+    function scheduleIdleLookAround() {
+      clearTimeout(reactionIdleTimer);
+      reactionIdleTimer = setTimeout(() => {
+        if (liveGame.game_over() || timeOutWinner || resignedWinner) return;
+        if (currentPinState === "original") {
+          setPinState("mirar-lados");
+          reactionIdleTimer = setTimeout(() => {
+            if (currentPinState === "mirar-lados") {
+              setPinState("original");
+              scheduleIdleLookAround();
+            }
+          }, 3400);
+        } else {
+          scheduleIdleLookAround();
+        }
+      }, 5500);
+    }
+
+    function triggerReaction(stateName, durationMs = 0) {
+      clearTimeout(reactionTempTimer);
+      if (durationMs > 0) {
+        setPinState(stateName);
+        reactionTempTimer = setTimeout(() => {
+          if (liveGame.game_over() || timeOutWinner || resignedWinner) return;
+          if (liveGame.in_check() && liveGame.turn() === getActivePlayerColorForReaction()) {
+            setPinState("nervioso");
+          } else {
+            setPinState("original");
+            scheduleIdleLookAround();
+          }
+        }, durationMs);
+      } else {
+        setPinState(stateName);
+        if (stateName === "original") scheduleIdleLookAround();
+      }
+    }
+
+    function evaluateReactionAfterMove(result) {
+      const pColor = getActivePlayerColorForReaction();
+      if (liveGame.in_checkmate()) {
+        const winner = liveGame.turn() === "w" ? "b" : "w";
+        triggerReaction(winner === pColor ? "pulgar-arriba" : "llorando", 0);
+        return;
+      }
+      if (liveGame.in_draw() || liveGame.in_stalemate() || liveGame.in_threefold_repetition()) {
+        triggerReaction("nervioso", 0);
+        return;
+      }
+      if (liveGame.in_check() && liveGame.turn() === pColor) {
+        triggerReaction("nervioso", 0);
+        return;
+      }
+      if (result && result.captured) {
+        if (result.color === pColor) {
+          triggerReaction("aplaudiendo", 2600);
+        } else {
+          triggerReaction("enojo", 2600);
+        }
+        return;
+      }
+      triggerReaction("original", 0);
+    }
 
     loadAppState();
     applyColorsToUI();
